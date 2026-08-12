@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phoenix Operations Command Center</title>
+    <title>Phoenix Operations Command Center - Complete System Codex</title>
     <style>
+        /* Base Reset and Global Layout */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -24,25 +25,66 @@
             padding: 15px 30px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+        }
+        .brand-box {
+            display: flex;
+            align-items: center;
             gap: 12px;
         }
-        .navbar h1 {
+        .brand-box h1 {
             font-size: 20px;
             color: #F9D06B;
             letter-spacing: 1px;
         }
+        
+        /* Multi-Tab Navigation */
+        .tab-container {
+            display: flex;
+            background-color: #300106;
+            border-bottom: 1px solid rgba(249, 208, 107, 0.2);
+            padding: 0 20px;
+            overflow-x: auto;
+        }
+        .tab-button {
+            background: none;
+            border: none;
+            color: #E2B755;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        .tab-button:hover {
+            color: #FFF;
+            background-color: rgba(249, 208, 107, 0.05);
+        }
+        .tab-button.active {
+            color: #F9D06B;
+            border-bottom: 3px solid #F9D06B;
+            background-color: #42020A;
+        }
+
+        /* 3-Column Master Layout Grid */
         .dashboard-content {
-            max-width: 1400px;
+            max-width: 1750px;
             width: 100%;
-            margin: 30px auto;
+            margin: 20px auto;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
-            gap: 25px;
+            grid-template-columns: 1.2fr 1.6fr 1.2fr;
+            gap: 20px;
         }
-        @media (max-width: 1024px) {
+        @media (max-width: 1200px) {
             .dashboard-content { grid-template-columns: 1fr; }
         }
+
+        /* Panel Containers */
         .panel-card {
             background-color: #42020A;
             border: 1px solid rgba(249, 208, 107, 0.3);
@@ -53,48 +95,89 @@
         }
         .panel-card h3 {
             color: #F9D06B;
-            font-size: 16px;
+            font-size: 14px;
             margin-bottom: 15px;
             border-bottom: 1px solid rgba(249, 208, 107, 0.2);
             padding-bottom: 8px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+
+        /* Content List Blocks */
         .list-item {
             background: rgba(0, 0, 0, 0.2);
             border-left: 3px solid #F9D06B;
-            padding: 10px;
-            margin-bottom: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
             border-radius: 0 4px 4px 0;
         }
-        .list-item h4 { font-size: 14px; margin-bottom: 2px; }
-        .list-item p { color: #E2B755; font-size: 12px; }
-        .btn-action {
-            display: block;
-            background-color: #F9D06B;
-            color: #42020A;
-            border: none;
-            padding: 12px;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
+        .list-item h4 { 
+            font-size: 13px; 
+            margin-bottom: 4px; 
+            color: #F9D06B;
             text-transform: uppercase;
         }
-        .btn-link {
-            display: inline-block;
-            color: #F9D06B;
-            border: 1px solid #F9D06B;
-            padding: 8px 12px;
+        .list-item p { 
+            color: #E2B755; 
             font-size: 12px;
-            font-weight: bold;
-            border-radius: 4px;
-            text-decoration: none;
-            text-align: center;
-            width: 100%;
-            margin-top: 5px;
+            line-height: 1.4;
+            margin-bottom: 4px;
         }
+        .list-item strong { color: #FFF; }
+
+        /* Operational Tables */
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 10px;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+        .matrix-table th, .matrix-table td {
+            padding: 10px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(249, 208, 107, 0.15);
+            line-height: 1.4;
+        }
+        .matrix-table th {
+            color: #F9D06B;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+        }
+
+        /* Script/Terminal Blocks */
+        .script-block {
+            background-color: #1F0104;
+            border-left: 4px solid #F9D06B;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .script-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: bold;
+            color: #E2B755;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .script-text {
+            color: #FFF;
+            font-size: 13px;
+            line-height: 1.5;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(249, 208, 107, 0.1);
+        }
+
+        /* Tab Content Control */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* General Utilities */
         .announcement-banner {
             background: linear-gradient(90deg, #5C0612, transparent);
             border-left: 4px solid #F9D06B;
@@ -102,95 +185,92 @@
             border-radius: 4px;
             margin-bottom: 20px;
         }
-        .data-table { width: 100%; border-collapse: collapse; text-align: left; }
-        .data-table td, .data-table th { padding: 8px 4px; font-size: 13px; border-bottom: 1px solid rgba(249, 208, 107, 0.1); }
-        .data-table th { color: #E2B755; }
+        .btn-action {
+            display: block;
+            background-color: #F9D06B;
+            color: #42020A;
+            border: none;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            width: 100%;
+        }
+        .badge-alert {
+            display: inline-block;
+            background-color: rgba(255, 107, 107, 0.2);
+            color: #FF6B6B;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        .badge-safe {
+            display: inline-block;
+            background-color: rgba(76, 209, 55, 0.2);
+            color: #4CD137;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
 
+    <!-- Header Navigation Layout Bar -->
     <nav class="navbar">
-        <svg width="25" height="25" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
-            <path d="M50 15C50 15 46 25 38 28C30 31 20 25 15 35C10 45 18 55 25 58C30 52 35 45 42 45C35 55 28 68 35 80C36 82 39 85 41 82C43 78 45 68 50 62C55 68 57 78 59 82C61 85 64 82 65 80C72 68 65 55 58 45C65 45 70 52 75 58C82 55 90 45 85 35C80 25 70 31 62 28C54 25 50 15 50 15Z" fill="#F9D06B"/>
-        </svg>
-        <h1>PHOENIX EXECUTIVE INTERFACE</h1>
+        <div class="brand-box">
+            <svg width="25" height="25" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+                <path d="M50 15C50 15 46 25 38 28C30 31 20 25 15 35C10 45 18 55 25 58C30 52 35 45 42 45C35 55 28 68 35 80C36 82 39 85 41 82C43 78 45 68 50 62C55 68 57 78 59 82C61 85 64 82 65 80C72 68 65 55 58 45C65 45 70 52 75 58C82 55 90 45 85 35C80 25 70 31 62 28C54 25 50 15 50 15Z" fill="#F9D06B"/>
+            </svg>
+            <h1>PHOENIX EMPIRE INTERFACE</h1>
+        </div>
     </nav>
 
-    <div class="dashboard-content">
-        <!-- COLUMN 1 -->
-        <div>
-            <div class="panel-card">
-                <h3>System Access</h3>
-                <div style="border: 2px double #F9D06B; padding: 12px; background: #5C0612; text-align: center; border-radius: 4px;">
-                    <p style="font-weight: bold; font-size: 15px;">CONSOLE LEVEL 01</p>
-                    <p style="font-size: 12px; color: #4CD137; margin-top: 4px; font-weight: bold;">✔ MAIN NODE SECURITY ACTIVE</p>
-                </div>
-            </div>
-            <div class="panel-card">
-                <h3>Video Conference</h3>
-                <p style="font-size: 12px; color: #E2B755; margin-bottom: 12px;">Launch active team conference room nodes.</p>
-                <a href="https://google.com" target="_blank" class="btn-action">Launch Room</a>
-            </div>
-            <div class="panel-card">
-                <h3>Songs & Anthems</h3>
-                <div class="list-item">
-                    <h4>Official Phoenix Anthem</h4>
-                    <a href="#" class="btn-link">Play Audio</a>
-                </div>
-                <div class="list-item">
-                    <h4>Group Rally Cadence</h4>
-                    <a href="#" class="btn-link">Play Audio</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- COLUMN 2 -->
-        <div>
-            <div class="announcement-banner">
-                <h3 style="color: #F9D06B; font-size: 14px; margin-bottom: 4px;">SYSTEM ANNOUNCEMENT</h3>
-                <p style="font-size: 13px; line-height: 1.4;">New deployment completed. Use this clean layout center to coordinate group operations, view transaction registries, and manage file distributions.</p>
-            </div>
-            <div class="panel-card">
-                <h3>Group Shared Repository</h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                    <div class="list-item" style="margin:0;">
-                        <h4>Master_Blueprint.pdf</h4>
-                        <a href="#" class="btn-link">Download</a>
-                    </div>
-                    <div class="list-item" style="margin:0;">
-                        <h4>Brand_Assets.zip</h4>
-                        <a href="#" class="btn-link">Download</a>
-                    </div>
-                </div>
-            </div>
-            <div class="panel-card">
-                <h3>Finance Ledger</h3>
-                <table class="data-table">
-                    <thead>
-                        <tr><th>Item Description</th><th>Node</th><th style="text-align:right;">Ledger</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Infrastructure Build</td><td>Logistics</td><td style="text-align:right; color:#FF6B6B;">-$150.00</td></tr>
-                        <tr><td>Strategic Pool Budget</td><td>Treasury</td><td style="text-align:right; color:#4CD137;">+$500.00</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- COLUMN 3 -->
-        <div>
-            <div class="panel-card">
-                <h3>Upcoming Events Matrix</h3>
-                <div class="list-item">
-                    <h4>Executive Review</h4>
-                    <p>Date: August 20, 2026</p>
-                </div>
-                <div class="list-item">
-                    <h4>Logistics Status Run</h4>
-                    <p>Date: September 02, 2026</p>
-                </div>
-            </div>
-        </div>
+    <!-- Navigation Tabs -->
+    <div class="tab-container">
+        <button class="tab-button active" onclick="switchTab('dashboard')">Operations Hub</button>
+        <button class="tab-button" onclick="switchTab('chronicles')">Book 1: Chronicles</button>
+        <button class="tab-button" onclick="switchTab('failsafes')">Book 3: Protocols</button>
+        <button class="tab-button" onclick="switchTab('manuals')">Book 4: Field Manuals</button>
     </div>
-</body>
-</html>
+
+    <!-- ============================================ -->
+    <!-- TAB 1: OPERATIONS HUB (CORE INTERFACE)      -->
+    <!-- ============================================ -->
+    <div id="dashboard" class="tab-content active">
+        <div class="dashboard-content">
+            <!-- Left Side Core Data -->
+            <div>
+                <div class="panel-card">
+                    <h3>Executive Status</h3>
+                    <div style="border: 3px double #F9D06B; padding: 15px; background: linear-gradient(135deg, #5C0612, #300106); border-radius: 6px; text-align: center;">
+                        <table class="matrix-table" style="margin-top: 0; background: transparent;">
+                            <tr><td style="color: #E2B755; font-weight: bold; border: none;">Console Layer:</td><td style="text-align: right; border: none;">Level 01 Root</td></tr>
+                            <tr><td style="color: #E2B755; font-weight: bold; border: none;">Network Perimeter:</td><td style="text-align: right; color: #4CD137; font-weight: bold; border: none;">✔ Online / Active</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <h3>Communications Node</h3>
+                    <p style="font-size: 12px; color: #E2B755; margin-bottom: 12px;">Launch active multi-campus conference loops instantly.</p>
+                    <a href="https://google.com" target="_blank" class="btn-action">Launch Meeting Room</a>
+                </div>
+                <div class="panel-card">
+                    <h3>Media Channels</h3>
+                    <div class="list-item">
+                        <h4>Official Phoenix Anthem: El Fuego</h4>
+                        <a href="https://suno.com" target="_blank" class="btn-link" style="display: block; text-align: center; color: #F9D06B; margin-top: 5px; text-decoration: none; border: 1px solid #F9D06B; padding: 6px; border-radius: 4px;">Open Audio Platform</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Core Workspace Panels -->
+            <div>
