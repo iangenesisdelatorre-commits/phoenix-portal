@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Operations Command Center</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #2D0106; /* Deep crimson dashboard background */
+            color: #FFF;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background-color: #42020A;
+            border-bottom: 2px solid #F9D06B;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .navbar h1 {
+            font-size: 20px;
+            color: #F9D06B;
+            letter-spacing: 1px;
+        }
+        .dashboard-content {
+            max-width: 1400px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 1024px) {
+            .dashboard-content { grid-template-columns: 1fr; }
+        }
+        .panel-card {
+            background-color: #42020A;
+            border: 1px solid rgba(249, 208, 107, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .panel-card h3 {
+            color: #F9D06B;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(249, 208, 107, 0.2);
+            padding-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .list-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 3px solid #F9D06B;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 0 4px 4px 0;
+        }
+        .list-item h4 { font-size: 14px; margin-bottom: 2px; }
+        .list-item p { color: #E2B755; font-size: 12px; }
+        .btn-action {
+            display: block;
+            background-color: #F9D06B;
+            color: #42020A;
+            border: none;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .btn-link {
+            display: inline-block;
+            color: #F9D06B;
+            border: 1px solid #F9D06B;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .announcement-banner {
+            background: linear-gradient(90deg, #5C0612, transparent);
+            border-left: 4px solid #F9D06B;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .data-table td, .data-table th { padding: 8px 4px; font-size: 13px; border-bottom: 1px solid rgba(249, 208, 107, 0.1); }
+        .data-table th { color: #E2B755; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <svg width="25" height="25" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <path d="M50 15C50 15 46 25 38 28C30 31 20 25 15 35C10 45 18 55 25 58C30 52 35 45 42 45C35 55 28 68 35 80C36 82 39 85 41 82C43 78 45 68 50 62C55 68 57 78 59 82C61 85 64 82 65 80C72 68 65 55 58 45C65 45 70 52 75 58C82 55 90 45 85 35C80 25 70 31 62 28C54 25 50 15 50 15Z" fill="#F9D06B"/>
+        </svg>
+        <h1>PHOENIX EXECUTIVE INTERFACE</h1>
+    </nav>
+
+    <div class="dashboard-content">
+        <!-- COLUMN 1 -->
+        <div>
+            <div class="panel-card">
+                <h3>System Access</h3>
+                <div style="border: 2px double #F9D06B; padding: 12px; background: #5C0612; text-align: center; border-radius: 4px;">
+                    <p style="font-weight: bold; font-size: 15px;">CONSOLE LEVEL 01</p>
+                    <p style="font-size: 12px; color: #4CD137; margin-top: 4px; font-weight: bold;">✔ MAIN NODE SECURITY ACTIVE</p>
+                </div>
+            </div>
+            <div class="panel-card">
+                <h3>Video Conference</h3>
+                <p style="font-size: 12px; color: #E2B755; margin-bottom: 12px;">Launch active team conference room nodes.</p>
+                <a href="https://google.com" target="_blank" class="btn-action">Launch Room</a>
+            </div>
+            <div class="panel-card">
+                <h3>Songs & Anthems</h3>
+                <div class="list-item">
+                    <h4>Official Phoenix Anthem</h4>
+                    <a href="#" class="btn-link">Play Audio</a>
+                </div>
+                <div class="list-item">
+                    <h4>Group Rally Cadence</h4>
+                    <a href="#" class="btn-link">Play Audio</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMN 2 -->
+        <div>
+            <div class="announcement-banner">
+                <h3 style="color: #F9D06B; font-size: 14px; margin-bottom: 4px;">SYSTEM ANNOUNCEMENT</h3>
+                <p style="font-size: 13px; line-height: 1.4;">New deployment completed. Use this clean layout center to coordinate group operations, view transaction registries, and manage file distributions.</p>
+            </div>
+            <div class="panel-card">
+                <h3>Group Shared Repository</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="list-item" style="margin:0;">
+                        <h4>Master_Blueprint.pdf</h4>
+                        <a href="#" class="btn-link">Download</a>
+                    </div>
+                    <div class="list-item" style="margin:0;">
+                        <h4>Brand_Assets.zip</h4>
+                        <a href="#" class="btn-link">Download</a>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-card">
+                <h3>Finance Ledger</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Item Description</th><th>Node</th><th style="text-align:right;">Ledger</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Infrastructure Build</td><td>Logistics</td><td style="text-align:right; color:#FF6B6B;">-$150.00</td></tr>
+                        <tr><td>Strategic Pool Budget</td><td>Treasury</td><td style="text-align:right; color:#4CD137;">+$500.00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- COLUMN 3 -->
+        <div>
+            <div class="panel-card">
+                <h3>Upcoming Events Matrix</h3>
+                <div class="list-item">
+                    <h4>Executive Review</h4>
+                    <p>Date: August 20, 2026</p>
+                </div>
+                <div class="list-item">
+                    <h4>Logistics Status Run</h4>
+                    <p>Date: September 02, 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
